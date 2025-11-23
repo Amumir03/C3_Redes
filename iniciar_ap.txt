@@ -1,0 +1,15 @@
+activar: 
+
+sudo systemctl stop NetworkManager
+sudo systemctl disable NetworkManager
+sudo systemctl stop wpa_supplicant
+sudo systemctl disable wpa_supplicant
+
+
+sudo systemctl stop hostapd
+sudo systemctl stop dnsmasq
+sudo systemctl start hostapd
+sudo systemctl start dnsmasq
+
+
+desactivar:sudo systemctl stop hostapd && sudo systemctl stop dnsmasq && sudo systemctl enable NetworkManager && sudo systemctl enable wpa_supplicant && sudo systemctl start NetworkManager && sudo systemctl start wpa_supplicant
